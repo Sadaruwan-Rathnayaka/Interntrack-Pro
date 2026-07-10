@@ -61,7 +61,7 @@ export const authService = {
     const formData = new FormData();
     formData.append('avatar', file);
 
-    const baseUrl = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+    const baseUrl = import.meta.env.VITE_API_URL || 'http://localhost:5005/api';
 
     const response = await fetch(`${baseUrl}/auth/profile/avatar`, {
       method: 'PUT',
@@ -83,7 +83,7 @@ export const authService = {
       if (data.avatarUrl.startsWith('http')) {
         user.avatar = data.avatarUrl;
       } else {
-        const backendBase = import.meta.env.VITE_API_URL ? import.meta.env.VITE_API_URL.replace('/api', '') : 'http://localhost:5000';
+        const backendBase = import.meta.env.VITE_API_URL ? import.meta.env.VITE_API_URL.replace('/api', '') : 'http://localhost:5005';
         user.avatar = `${backendBase}${data.avatarUrl}`;
       }
       

@@ -14,7 +14,7 @@ const app = express();
 
 // CORS Settings
 app.use(cors({
-  origin: process.env.CLIENT_URL || '*', // Allow production Vercel URL or fallback to all for dev
+  origin: process.env.CLIENT_URL || true, // Allow production Vercel URL or dynamically reflect origin for dev/VS Code
   credentials: true
 }));
 

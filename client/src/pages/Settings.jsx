@@ -35,7 +35,7 @@ export default function SettingsPage({ handleLogout, toggleTheme, theme, current
       if (response.success && setCurrentUser) {
         let finalAvatarUrl = response.avatarUrl;
         if (!finalAvatarUrl.startsWith('http')) {
-          const backendBase = import.meta.env.VITE_API_URL ? import.meta.env.VITE_API_URL.replace('/api', '') : 'http://localhost:5000';
+          const backendBase = import.meta.env.VITE_API_URL ? import.meta.env.VITE_API_URL.replace('/api', '') : 'http://localhost:5005';
           finalAvatarUrl = `${backendBase}${finalAvatarUrl}`;
         }
         setCurrentUser(prev => ({ ...prev, avatar: finalAvatarUrl }));
